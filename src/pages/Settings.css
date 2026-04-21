@@ -1,0 +1,39 @@
+.settings-header {
+  padding: 54px 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-back {
+  color: var(--text-secondary);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.settings-back:hover { color: var(--text-primary); }
+
+.settings-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.settings-section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.settings-field {
+  margin-bottom: 14px;
+}
+
+.settings-field:last-child {
+  margin-bottom: 0;
+}

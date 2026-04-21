@@ -1,0 +1,55 @@
+.sleep-header {
+  padding: 54px 0 20px;
+}
+
+.sleep-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.sleep-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.sleep-chart-card {
+  padding: 20px 16px 14px;
+  margin-bottom: 14px;
+}
+
+.sleep-log-form {
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.sleep-time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sleep-preview {
+  text-align: center;
+  padding: 12px;
+  background: rgba(167, 139, 250, 0.1);
+  border-radius: 14px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.sleep-preview-hours {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--purple);
+  margin-top: 2px;
+}
+
+.sleep-log-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+}

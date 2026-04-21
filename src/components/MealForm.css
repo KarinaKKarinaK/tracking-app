@@ -1,0 +1,52 @@
+.meal-form-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 3, 18, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.meal-form-sheet {
+  width: 100%;
+  max-width: 430px;
+  padding: 20px 20px 36px;
+  border-radius: 28px 28px 0 0;
+  border-bottom: none;
+  background: rgba(255, 248, 240, 0.12);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-bottom: none;
+}
+
+.meal-form-handle {
+  width: 38px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.2);
+  margin: 0 auto 20px;
+}
+
+.meal-form-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.meal-form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.meal-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
