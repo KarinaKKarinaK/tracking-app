@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { MoonIcon, ScaleIcon, ForkKnifeIcon, PlusIcon } from './Icons.jsx'
 import './QuickAddFab.css'
 
 export default function QuickAddFab({ onAddMeal }) {
@@ -9,17 +10,17 @@ export default function QuickAddFab({ onAddMeal }) {
   const options = [
     {
       label: 'Add Meal',
-      icon: '🍽️',
+      Icon: ForkKnifeIcon,
       action: () => { setOpen(false); onAddMeal() },
     },
     {
       label: 'Log Weight',
-      icon: '⚖️',
+      Icon: ScaleIcon,
       action: () => { setOpen(false); navigate('/weight') },
     },
     {
       label: 'Log Sleep',
-      icon: '🌙',
+      Icon: MoonIcon,
       action: () => { setOpen(false); navigate('/sleep') },
     },
   ]
@@ -38,7 +39,7 @@ export default function QuickAddFab({ onAddMeal }) {
                 onClick={opt.action}
               >
                 <span className="fab-option-label">{opt.label}</span>
-                <span className="fab-option-icon">{opt.icon}</span>
+                <span className="fab-option-icon"><opt.Icon size={18} color="var(--text-secondary)" /></span>
               </button>
             ))}
           </div>
@@ -48,7 +49,7 @@ export default function QuickAddFab({ onAddMeal }) {
           onClick={() => setOpen(o => !o)}
           aria-label="Quick add"
         >
-          <span className="fab-plus">+</span>
+          <PlusIcon size={22} color="white" />
         </button>
       </div>
     </>

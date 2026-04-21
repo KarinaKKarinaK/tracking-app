@@ -55,8 +55,8 @@
 }
 
 .stat-icon {
-  font-size: 1.15rem;
-  margin-bottom: 2px;
+  display: flex;
+  margin-bottom: 4px;
 }
 
 .stat-value {

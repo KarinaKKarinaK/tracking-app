@@ -34,13 +34,6 @@
   box-shadow: 0 6px 36px var(--orange-glow);
 }
 
-.fab-plus {
-  font-size: 1.5rem;
-  color: white;
-  line-height: 1;
-  font-weight: 300;
-  pointer-events: none;
-}
 
 .fab-options {
   display: flex;

@@ -7,6 +7,7 @@ import MealForm from '../components/MealForm.jsx'
 import QuickAddFab from '../components/QuickAddFab.jsx'
 import { getMealsByDate, getWeights, getSleepByDate, getSettings } from '../storage.js'
 import { formatHours } from '../utils/sleep.js'
+import { MoonIcon, ScaleIcon } from '../components/Icons.jsx'
 import './Today.css'
 
 function todayDate() {
@@ -80,7 +81,7 @@ export default function Today() {
       {/* Sleep + Weight stat cards */}
       <div className="today-stats-row">
         <GlassCard variant="purple" className="stat-card">
-          <span className="stat-icon">🌙</span>
+          <span className="stat-icon"><MoonIcon size={18} color="var(--purple)" /></span>
           <span className="label">Last night</span>
           <span className="stat-value">
             {sleep ? formatHours(sleep.hours) : '—'}
@@ -91,7 +92,7 @@ export default function Today() {
         </GlassCard>
 
         <GlassCard variant="default" className="stat-card">
-          <span className="stat-icon">⚖️</span>
+          <span className="stat-icon"><ScaleIcon size={18} color="var(--text-secondary)" /></span>
           <span className="label">Weight</span>
           <span className="stat-value">
             {latestWeight ? latestWeight.value : '—'}

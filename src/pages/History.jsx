@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import GlassCard from '../components/GlassCard.jsx'
 import { getMeals, getWeights, getSleep, getSettings } from '../storage.js'
 import { formatHours } from '../utils/sleep.js'
+import { MoonIcon } from '../components/Icons.jsx'
 import './History.css'
 
 function getLast30Days() {
@@ -105,8 +106,9 @@ export default function History() {
                   <span className="history-badge" style={{
                     background: 'rgba(167,139,250,0.1)',
                     color: 'var(--text-secondary)',
+                    display: 'inline-flex', alignItems: 'center', gap: 4,
                   }}>
-                    🌙 {formatHours(sleep.hours)}
+                    <MoonIcon size={11} color="var(--purple)" /> {formatHours(sleep.hours)}
                   </span>
                 )}
                 {weight && (
