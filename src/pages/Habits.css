@@ -1,0 +1,348 @@
+.habits-identity {
+  margin: 18px 0 14px;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.habits-identity-text {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--purple);
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+
+.habits-section-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.habits-card {
+  padding: 4px 0;
+  margin-bottom: 12px;
+}
+
+.habit-row {
+  padding: 14px 16px;
+}
+
+.habit-row--bordered {
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.07);
+}
+
+.habit-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.habit-checkbox {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(0, 0, 0, 0.18);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  transition: all 0.15s ease;
+  color: white;
+}
+
+.habit-checkbox--done {
+  background: var(--purple);
+  border-color: var(--purple);
+}
+
+.habit-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.habit-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.habit-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: color 0.15s ease;
+}
+
+.habit-name--done {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+  text-decoration-color: rgba(88, 86, 214, 0.35);
+}
+
+.habit-badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.habit-badge--start {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-muted);
+}
+
+.habit-badge--streak {
+  background: rgba(88, 86, 214, 0.10);
+  color: var(--purple);
+}
+
+.habit-badge--gold {
+  background: rgba(255, 204, 0, 0.18);
+  color: #B8860B;
+}
+
+.habit-intention {
+  margin-top: 4px;
+}
+
+.habit-intention-trigger {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.habit-intention-trigger:hover {
+  color: var(--text-secondary);
+}
+
+.intention-clock {
+  font-size: 0.7rem;
+}
+
+.intention-prompt {
+  color: rgba(88, 86, 214, 0.45);
+}
+
+.habit-intention-edit {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+
+.glass-input--sm {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  flex: 1;
+  min-width: 120px;
+}
+
+.btn--xs {
+  padding: 5px 10px !important;
+  font-size: 0.72rem !important;
+}
+
+.btn-ghost {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-secondary);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 7px 14px;
+}
+
+.habit-info-btn {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  padding: 4px;
+  margin-top: 2px;
+  border-radius: 50%;
+  transition: color 0.15s;
+}
+
+.habit-info-btn:hover {
+  color: var(--text-secondary);
+}
+
+.habit-research {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(88, 86, 214, 0.05);
+  border-radius: 10px;
+  border-left: 2px solid rgba(88, 86, 214, 0.30);
+}
+
+/* Score card */
+.habits-score-card {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.habits-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.habits-score-num {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.habits-score-label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.habits-score-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.score-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  transition: background 0.2s;
+}
+
+.score-dot--on {
+  background: var(--purple);
+}
+
+.habits-msg {
+  font-size: 0.82rem;
+}
+
+.habits-msg--great { color: var(--purple); font-weight: 500; }
+.habits-msg--ok { color: var(--text-secondary); }
+.habits-msg--gentle { color: var(--text-secondary); }
+
+/* Week compliance */
+.habits-week-card {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.habits-week-bar-track {
+  height: 6px;
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.habits-week-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--orange));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.habits-week-pct {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.habits-week-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* Unlock card */
+.habits-unlock-card {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+
+.habits-unlock-title {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+
+.habits-unlock-insight-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.habits-unlock-body {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Teaser */
+.habits-teaser-card {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.7;
+}
+
+.habits-teaser-lock {
+  font-size: 1.2rem;
+}
+
+.habits-teaser-title {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.habits-teaser-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Sunday card */
+.habits-sunday-card {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 0.5px solid rgba(88, 86, 214, 0.22);
+}
+
+.habits-sunday-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--purple);
+  margin-bottom: 4px;
+}
+
+.habits-sunday-sub {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}

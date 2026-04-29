@@ -30,8 +30,9 @@ function CustomTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
   return (
     <div style={{
-      background: 'rgba(15, 5, 30, 0.92)',
-      border: '1px solid rgba(255,255,255,0.15)',
+      background: 'rgba(255, 255, 255, 0.92)',
+      border: '0.5px solid rgba(0,0,0,0.10)',
+      boxShadow: '0 4px 20px rgba(0,0,0,0.10)',
       borderRadius: 12,
       padding: '8px 14px',
     }}>
@@ -98,28 +99,28 @@ export default function Sleep() {
           <BarChart data={chartData} barSize={30}>
             <XAxis
               dataKey="day"
-              tick={{ fill: 'rgba(253,248,240,0.35)', fontSize: 11 }}
+              tick={{ fill: 'rgba(60,60,67,0.45)', fontSize: 11 }}
               axisLine={false}
               tickLine={false}
             />
             <YAxis
               domain={[0, 12]}
-              tick={{ fill: 'rgba(253,248,240,0.35)', fontSize: 10 }}
+              tick={{ fill: 'rgba(60,60,67,0.45)', fontSize: 10 }}
               axisLine={false}
               tickLine={false}
               width={28}
             />
-            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(255,255,255,0.04)' }} />
+            <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
             <ReferenceLine y={8} stroke="rgba(251,146,60,0.45)" strokeDasharray="4 4" />
             <Bar dataKey="hours" radius={[6, 6, 2, 2]}>
               {chartData.map((entry, i) => (
                 <Cell
                   key={i}
                   fill={
-                    entry.hours === 0 ? 'rgba(255,255,255,0.06)' :
-                    entry.hours >= 7.5 ? 'var(--purple)' :
-                    entry.hours >= 5.5 ? 'var(--purple-dark)' :
-                    'rgba(167,139,250,0.35)'
+                    entry.hours === 0 ? 'rgba(0,0,0,0.07)' :
+                    entry.hours >= 7.5 ? 'var(--ios-indigo)' :
+                    entry.hours >= 5.5 ? 'var(--ios-indigo)' :
+                    'rgba(88,86,214,0.35)'
                   }
                 />
               ))}

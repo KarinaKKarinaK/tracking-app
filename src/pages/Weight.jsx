@@ -20,8 +20,9 @@ function CustomTooltip({ active, payload }) {
   if (!active || !payload?.length) return null
   return (
     <div style={{
-      background: 'rgba(15, 5, 30, 0.92)',
-      border: '1px solid rgba(255,255,255,0.15)',
+      background: 'rgba(255, 255, 255, 0.92)',
+      border: '0.5px solid rgba(0,0,0,0.10)',
+      boxShadow: '0 4px 20px rgba(0,0,0,0.10)',
       borderRadius: 12,
       padding: '8px 14px',
     }}>
@@ -99,16 +100,16 @@ export default function Weight() {
           <p className="label" style={{ marginBottom: 14 }}>Last 30 days</p>
           <ResponsiveContainer width="100%" height={200}>
             <LineChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.07)" />
               <XAxis
                 dataKey="date"
-                tick={{ fill: 'rgba(253,248,240,0.35)', fontSize: 10 }}
+                tick={{ fill: 'rgba(60,60,67,0.45)', fontSize: 10 }}
                 axisLine={false}
                 tickLine={false}
                 interval="preserveStartEnd"
               />
               <YAxis
-                tick={{ fill: 'rgba(253,248,240,0.35)', fontSize: 10 }}
+                tick={{ fill: 'rgba(60,60,67,0.45)', fontSize: 10 }}
                 axisLine={false}
                 tickLine={false}
                 domain={['dataMin - 1', 'dataMax + 1']}

@@ -5,10 +5,25 @@ import CalorieRing from '../components/CalorieRing.jsx'
 import ProteinBar from '../components/ProteinBar.jsx'
 import MealForm from '../components/MealForm.jsx'
 import QuickAddFab from '../components/QuickAddFab.jsx'
-import { getMealsByDate, getWeights, getSleepByDate, getSettings } from '../storage.js'
+import {
+  getMealsByDate, getWeights, getSleepByDate, getSettings,
+  getHabitsByDate, saveHabitsForDate,
+  getStepsByDate, saveStepsForDate,
+  getWaterByDate, saveWaterForDate,
+} from '../storage.js'
 import { formatHours } from '../utils/sleep.js'
 import { MoonIcon, ScaleIcon } from '../components/Icons.jsx'
 import './Today.css'
+
+const HABITS = [
+  { key: 'vacuums',     label: 'Vacuums' },
+  { key: 'hipFlexors',  label: 'Hip flexors' },
+  { key: 'water',       label: '3L water' },
+  { key: 'creatine',    label: 'Creatine' },
+  { key: 'noEatingLate', label: 'Stop at 7PM' },
+]
+
+const WATER_TARGET_ML = 3000
 
 function todayDate() {
   return new Date().toISOString().slice(0, 10)
@@ -28,12 +43,109 @@ function formatDate(iso) {
   })
 }
 
+function WaterWidget({ date, waterMl, onUpdate }) {
+  const pct = Math.min(100, (waterMl / WATER_TARGET_ML) * 100)
+  const glasses = Math.floor(waterMl / 250)
+
+  function add(ml) {
+    const next = Math.min(waterMl + ml, WATER_TARGET_ML + 500)
+    saveWaterForDate(date, next)
+    window.dispatchEvent(new Event('storage-updated'))
+    onUpdate(next)
+  }
+
+  function reset() {
+    saveWaterForDate(date, 0)
+    window.dispatchEvent(new Event('storage-updated'))
+    onUpdate(0)
+  }
+
+  return (
+    <GlassCard className="water-card">
+      <div className="water-header">
+        <div>
+          <span className="water-amount">{waterMl}</span>
+          <span className="water-divider"> / </span>
+          <span className="water-target">3,000 ml</span>
+        </div>
+        <span className="water-glasses">{glasses} glasses</span>
+      </div>
+
+      {/* Fill bar */}
+      <div className="water-bar-track">
+        <div
+          className={`water-bar-fill ${pct >= 100 ? 'water-bar-fill--done' : ''}`}
+          style={{ width: `${pct}%` }}
+        />
+      </div>
+
+      {/* Buttons */}
+      <div className="water-btns">
+        <button className="water-btn" onClick={() => add(250)}>+ 250 ml</button>
+        <button className="water-btn water-btn--lg" onClick={() => add(500)}>+ 500 ml</button>
+        {waterMl > 0 && (
+          <button className="water-btn water-btn--ghost" onClick={reset}>Reset</button>
+        )}
+      </div>
+
+      {pct >= 100 && (
+        <p className="water-done-msg">Hydration goal hit. Your metabolism thanks you.</p>
+      )}
+    </GlassCard>
+  )
+}
+
+function MorningRoutine({ date, habits, onToggle }) {
+  const doneCount = HABITS.filter(h => habits[h.key]).length
+
+  return (
+    <GlassCard className="routine-card">
+      <div className="routine-header">
+        <span className="routine-title">Morning routine</span>
+        <span className="routine-count">{doneCount}/{HABITS.length}</span>
+      </div>
+      <div className="routine-habits">
+        {HABITS.map(h => (
+          <button
+            key={h.key}
+            className={`routine-chip ${habits[h.key] ? 'routine-chip--done' : ''}`}
+            onClick={() => onToggle(h.key)}
+          >
+            {habits[h.key] && (
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            )}
+            {h.label}
+          </button>
+        ))}
+      </div>
+    </GlassCard>
+  )
+}
+
+function StepsIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M13 5c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z"/>
+      <path d="M9 19c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z"/>
+      <path d="M14.7 8.4L12 11l-2 6"/>
+      <path d="M9.3 15.6L12 13l2-6"/>
+    </svg>
+  )
+}
+
 export default function Today() {
   const [meals, setMeals] = useState([])
   const [sleep, setSleep] = useState(null)
   const [latestWeight, setLatestWeight] = useState(null)
   const [settings, setSettings] = useState(getSettings())
   const [showMealForm, setShowMealForm] = useState(false)
+  const [habits, setHabits] = useState({})
+  const [steps, setSteps] = useState(0)
+  const [stepsInput, setStepsInput] = useState('')
+  const [editingSteps, setEditingSteps] = useState(false)
+  const [waterMl, setWaterMl] = useState(0)
   const today = todayDate()
 
   useEffect(() => {
@@ -43,14 +155,56 @@ export default function Today() {
       const weights = getWeights().sort((a, b) => b.date.localeCompare(a.date))
       setLatestWeight(weights[0] ?? null)
       setSettings(getSettings())
+      setHabits(getHabitsByDate(today))
+      setSteps(getStepsByDate(today))
+      setWaterMl(getWaterByDate(today))
     }
     load()
     window.addEventListener('storage-updated', load)
     return () => window.removeEventListener('storage-updated', load)
   }, [today])
 
+  function toggleHabit(key) {
+    const next = { ...habits, [key]: !habits[key] }
+    // If water habit is toggled on manually, sync water to target
+    if (key === 'water' && next.water && waterMl < WATER_TARGET_ML) {
+      saveWaterForDate(today, WATER_TARGET_ML)
+      setWaterMl(WATER_TARGET_ML)
+    }
+    setHabits(next)
+    saveHabitsForDate(today, next)
+    window.dispatchEvent(new Event('storage-updated'))
+  }
+
+  function handleWaterUpdate(ml) {
+    setWaterMl(ml)
+    // Auto-check water habit when target is hit
+    if (ml >= WATER_TARGET_ML && !habits.water) {
+      const next = { ...habits, water: true }
+      setHabits(next)
+      saveHabitsForDate(today, next)
+      window.dispatchEvent(new Event('storage-updated'))
+    }
+  }
+
+  function handleStepsSave() {
+    const val = parseInt(stepsInput, 10)
+    if (!isNaN(val) && val >= 0) {
+      saveStepsForDate(today, val)
+      setSteps(val)
+      window.dispatchEvent(new Event('storage-updated'))
+    }
+    setEditingSteps(false)
+    setStepsInput('')
+  }
+
   const totalCalories = meals.reduce((s, m) => s + Number(m.calories), 0)
   const totalProtein  = meals.reduce((s, m) => s + Number(m.protein), 0)
+
+  // Bad day recovery: show if it's past 5pm and <3 habits done
+  const hour = new Date().getHours()
+  const doneHabits = HABITS.filter(h => habits[h.key]).length
+  const showRecovery = hour >= 17 && doneHabits < 3
 
   return (
     <div className="page-scroll">
@@ -70,6 +224,14 @@ export default function Today() {
         </Link>
       </div>
 
+      {/* Identity statement */}
+      <div className="identity-banner">
+        <span className="identity-text">"{settings.identity}"</span>
+      </div>
+
+      {/* Morning routine widget */}
+      <MorningRoutine date={today} habits={habits} onToggle={toggleHabit} />
+
       {/* Calorie ring + protein bar */}
       <GlassCard variant="orange" className="today-ring-card">
         <CalorieRing current={totalCalories} goal={settings.calorieGoal} />
@@ -78,17 +240,49 @@ export default function Today() {
         </div>
       </GlassCard>
 
-      {/* Sleep + Weight stat cards */}
-      <div className="today-stats-row">
+      {/* Water tracker */}
+      <WaterWidget date={today} waterMl={waterMl} onUpdate={handleWaterUpdate} />
+
+      {/* Stat cards: Sleep, Steps, Weight */}
+      <div className="today-stats-row today-stats-row--3">
         <GlassCard variant="purple" className="stat-card">
           <span className="stat-icon"><MoonIcon size={18} color="var(--purple)" /></span>
-          <span className="label">Last night</span>
+          <span className="label">Sleep</span>
           <span className="stat-value">
             {sleep ? formatHours(sleep.hours) : '—'}
           </span>
-          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
-            {sleep ? `${sleep.bedtime} → ${sleep.waketime}` : 'Not logged'}
+          <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
+            {sleep ? `${sleep.bedtime}→${sleep.waketime}` : 'Not logged'}
           </span>
+        </GlassCard>
+
+        <GlassCard className="stat-card">
+          <span className="stat-icon"><StepsIcon /></span>
+          <span className="label">Steps</span>
+          {editingSteps ? (
+            <div className="steps-edit">
+              <input
+                className="glass-input steps-input"
+                type="number"
+                inputMode="numeric"
+                placeholder="0"
+                value={stepsInput}
+                onChange={e => setStepsInput(e.target.value)}
+                onKeyDown={e => e.key === 'Enter' && handleStepsSave()}
+                autoFocus
+              />
+              <button className="btn-purple btn--xs" onClick={handleStepsSave}>Save</button>
+            </div>
+          ) : (
+            <>
+              <span className="stat-value" style={{ cursor: 'pointer' }} onClick={() => { setStepsInput(steps || ''); setEditingSteps(true) }}>
+                {steps ? steps.toLocaleString() : '—'}
+              </span>
+              <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)', cursor: 'pointer' }} onClick={() => { setStepsInput(steps || ''); setEditingSteps(true) }}>
+                {steps ? 'tap to edit' : 'Tap to log'}
+              </span>
+            </>
+          )}
         </GlassCard>
 
         <GlassCard variant="default" className="stat-card">
@@ -97,7 +291,7 @@ export default function Today() {
           <span className="stat-value">
             {latestWeight ? latestWeight.value : '—'}
           </span>
-          <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
             {latestWeight
               ? `${settings.weightUnit} · ${latestWeight.date === today ? 'today' : latestWeight.date}`
               : 'Not logged'
@@ -105,6 +299,17 @@ export default function Today() {
           </span>
         </GlassCard>
       </div>
+
+      {/* Bad day recovery mode */}
+      {showRecovery && (
+        <GlassCard className="recovery-card">
+          <p className="recovery-title">Recovery mode</p>
+          <p className="recovery-body">
+            Today's been tough — that's data, not a verdict. Your best streak didn't start on a perfect day.
+            Pick one habit to finish the evening strong.
+          </p>
+        </GlassCard>
+      )}
 
       {/* Today's meals preview */}
       <GlassCard variant="default" style={{ padding: '16px 16px 12px', marginBottom: 16 }}>
@@ -123,7 +328,7 @@ export default function Today() {
             <div key={m.id} style={{
               display: 'flex', justifyContent: 'space-between',
               padding: '9px 0',
-              borderTop: '1px solid rgba(255,255,255,0.06)',
+              borderTop: '0.5px solid rgba(0,0,0,0.07)',
               fontSize: '0.84rem',
             }}>
               <span style={{ color: 'var(--text-primary)' }}>{m.name}</span>
@@ -140,3 +345,4 @@ export default function Today() {
     </div>
   )
 }
+

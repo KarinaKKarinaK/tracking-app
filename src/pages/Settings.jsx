@@ -4,6 +4,14 @@ import GlassCard from '../components/GlassCard.jsx'
 import { getSettings, saveSettings } from '../storage.js'
 import './Settings.css'
 
+const HABIT_INTENTIONS = [
+  { key: 'vacuums',      label: 'Stomach vacuums',    placeholder: '7:00 AM · in bed' },
+  { key: 'hipFlexors',   label: 'Hip flexor stretch', placeholder: 'After waking · on the floor' },
+  { key: 'water',        label: 'First glass of water', placeholder: 'Right after waking' },
+  { key: 'creatine',     label: 'Creatine',            placeholder: 'With breakfast' },
+  { key: 'noEatingLate', label: 'Stop eating',         placeholder: '7:00 PM · herbal tea after' },
+]
+
 export default function Settings() {
   const navigate = useNavigate()
   const [form, setForm] = useState(getSettings())
@@ -17,6 +25,13 @@ export default function Settings() {
     })
     window.dispatchEvent(new Event('storage-updated'))
     navigate(-1)
+  }
+
+  function setIntention(key, val) {
+    setForm(f => ({
+      ...f,
+      intentions: { ...(f.intentions ?? {}), [key]: val },
+    }))
   }
 
   return (
@@ -42,6 +57,40 @@ export default function Settings() {
               onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
             />
           </div>
+        </GlassCard>
+
+        <GlassCard style={{ padding: 20, marginBottom: 14 }}>
+          <p className="settings-section-label">Identity statement</p>
+          <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginBottom: 12, lineHeight: 1.5 }}>
+            Shown daily as a reminder of who you're becoming. Research shows identity-based framing drives longer-term consistency than outcome goals.
+          </p>
+          <div className="settings-field">
+            <label className="input-label">Your identity</label>
+            <input
+              className="glass-input"
+              placeholder="I am someone who takes care of her body"
+              value={form.identity ?? ''}
+              onChange={e => setForm(f => ({ ...f, identity: e.target.value }))}
+            />
+          </div>
+        </GlassCard>
+
+        <GlassCard style={{ padding: 20, marginBottom: 14 }}>
+          <p className="settings-section-label">Implementation intentions</p>
+          <p style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginBottom: 12, lineHeight: 1.5 }}>
+            "I will do X at TIME in PLACE." Studies show specific when/where plans increase habit completion by up to 2× (Gollwitzer & Sheeran, 2006).
+          </p>
+          {HABIT_INTENTIONS.map(h => (
+            <div key={h.key} className="settings-field">
+              <label className="input-label">{h.label} — when &amp; where</label>
+              <input
+                className="glass-input"
+                placeholder={h.placeholder}
+                value={form.intentions?.[h.key] ?? ''}
+                onChange={e => setIntention(h.key, e.target.value)}
+              />
+            </div>
+          ))}
         </GlassCard>
 
         <GlassCard style={{ padding: 20, marginBottom: 14 }}>

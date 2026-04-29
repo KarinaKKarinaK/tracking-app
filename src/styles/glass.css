@@ -1,103 +1,166 @@
-/* Core glass card */
+/* ─── Borderless frosted-glass card ─────────────────────────── */
+/*
+   No outlines. The card is defined purely by:
+   1. backdrop-filter blur — frosts the background through it
+   2. a white fill at low opacity — gives the "milky" glass body
+   3. soft shadows — lift it off the surface
+   4. noise grain overlay — tactile frosted texture
+*/
 .glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--glass-border);
-  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(56px) saturate(180%) brightness(1.03);
+  -webkit-backdrop-filter: blur(56px) saturate(180%) brightness(1.03);
+  border: none;
+  border-radius: 22px;
   position: relative;
   overflow: hidden;
+  box-shadow:
+    /* lifted depth — three soft layers, no hard ring */
+    0  2px  8px  rgba(0, 0, 0, 0.04),
+    0  8px  28px rgba(0, 0, 0, 0.06),
+    0 20px  48px rgba(0, 0, 0, 0.05);
 }
 
-/* Liquid glass top highlight */
-.glass-card::before {
+/* Frosted noise texture — sits on top of the glass body */
+.glass-card::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.70' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.022;
   pointer-events: none;
+  z-index: 1;
 }
 
 .glass-card-sm { border-radius: 16px; }
-.glass-card-lg { border-radius: 28px; }
+.glass-card-lg { border-radius: 26px; }
 
+/* ── Tinted accent cards — colour bleeds through the frost ── */
 .glass-card-orange {
-  box-shadow: 0 4px 40px rgba(251, 146, 60, 0.18), 0 1px 0 rgba(255,255,255,0.1) inset;
+  background: rgba(255, 149, 0, 0.08);
+  box-shadow:
+    0  2px  8px  rgba(255, 149, 0, 0.06),
+    0  8px  28px rgba(255, 149, 0, 0.10),
+    0 20px  48px rgba(255, 149, 0, 0.05);
 }
 
 .glass-card-purple {
-  box-shadow: 0 4px 40px rgba(167, 139, 250, 0.18), 0 1px 0 rgba(255,255,255,0.1) inset;
+  background: rgba(88, 86, 214, 0.07);
+  box-shadow:
+    0  2px  8px  rgba(88, 86, 214, 0.05),
+    0  8px  28px rgba(88, 86, 214, 0.10),
+    0 20px  48px rgba(88, 86, 214, 0.05);
+}
+
+.glass-card-blue {
+  background: rgba(0, 122, 255, 0.07);
+  box-shadow:
+    0  2px  8px  rgba(0, 122, 255, 0.05),
+    0  8px  28px rgba(0, 122, 255, 0.09),
+    0 20px  48px rgba(0, 122, 255, 0.04);
+}
+
+.glass-card-green {
+  background: rgba(52, 199, 89, 0.07);
+  box-shadow:
+    0  2px  8px  rgba(52, 199, 89, 0.05),
+    0  8px  28px rgba(52, 199, 89, 0.09),
+    0 20px  48px rgba(52, 199, 89, 0.04);
 }
 
 .glass-card-default {
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255,255,255,0.08) inset;
+  box-shadow:
+    0  2px  8px  rgba(0, 0, 0, 0.04),
+    0  8px  28px rgba(0, 0, 0, 0.06),
+    0 20px  48px rgba(0, 0, 0, 0.04);
 }
 
-/* Buttons */
+/* ─── Buttons ───────────────────────────────────────────────── */
 .btn-orange {
-  background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+  background: linear-gradient(150deg, #FF9F0A, #FF8000);
   border: none;
   border-radius: 100px;
-  padding: 12px 28px;
+  padding: 13px 28px;
   font-size: 0.9rem;
   font-weight: 600;
   color: #fff;
-  box-shadow: 0 4px 20px var(--orange-glow);
+  box-shadow:
+    0 2px 12px rgba(255, 149, 0, 0.30),
+    0 8px 24px rgba(255, 149, 0, 0.16);
   transition: all 0.15s ease;
   cursor: pointer;
 }
-
-.btn-orange:active { transform: scale(0.97); }
+.btn-orange:active { transform: scale(0.97); opacity: 0.90; }
 
 .btn-purple {
-  background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+  background: linear-gradient(150deg, #6360E8, #4240C0);
   border: none;
   border-radius: 100px;
-  padding: 12px 28px;
+  padding: 13px 28px;
   font-size: 0.9rem;
   font-weight: 600;
   color: #fff;
-  box-shadow: 0 4px 20px var(--purple-glow);
+  box-shadow:
+    0 2px 12px rgba(88, 86, 214, 0.28),
+    0 8px 24px rgba(88, 86, 214, 0.14);
   transition: all 0.15s ease;
   cursor: pointer;
 }
+.btn-purple:active { transform: scale(0.97); opacity: 0.90; }
 
-.btn-purple:active { transform: scale(0.97); }
+.btn-blue {
+  background: linear-gradient(150deg, #1E8FFF, #0060D0);
+  border: none;
+  border-radius: 100px;
+  padding: 13px 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  box-shadow:
+    0 2px 12px rgba(0, 122, 255, 0.28),
+    0 8px 24px rgba(0, 122, 255, 0.14);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.btn-blue:active { transform: scale(0.97); opacity: 0.90; }
 
-/* Glass input */
+/* ─── Inputs — frosted field, no border ─────────────────────── */
 .glass-input {
-  background: rgba(255, 248, 240, 0.07);
-  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.60);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: none;
   border-radius: 12px;
   padding: 12px 16px;
   color: var(--text-primary);
   font-size: 1rem;
   width: 100%;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: box-shadow 0.15s ease;
+  box-shadow:
+    0 1px 6px rgba(0, 0, 0, 0.06),
+    0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .glass-input::placeholder { color: var(--text-muted); }
 
 .glass-input:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+  box-shadow:
+    0 0 0 3px rgba(0, 122, 255, 0.16),
+    0 1px 6px rgba(0, 0, 0, 0.06);
 }
 
-/* Color scheme for selects */
 .glass-input option {
-  background: #1a0a2e;
+  background: #fff;
   color: var(--text-primary);
 }
 
 .input-label {
   display: block;
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-secondary);
   margin-bottom: 6px;

@@ -96,7 +96,7 @@ export default function History() {
                 )}
                 {totalProt > 0 && (
                   <span className="history-badge" style={{
-                    background: protOk ? 'rgba(167,139,250,0.18)' : 'rgba(255,255,255,0.06)',
+                    background: protOk ? 'rgba(88,86,214,0.10)' : 'rgba(0,0,0,0.05)',
                     color: protOk ? 'var(--purple)' : 'var(--text-secondary)',
                   }}>
                     {totalProt}g
@@ -104,7 +104,7 @@ export default function History() {
                 )}
                 {sleep && (
                   <span className="history-badge" style={{
-                    background: 'rgba(167,139,250,0.1)',
+                    background: 'rgba(88,86,214,0.07)',
                     color: 'var(--text-secondary)',
                     display: 'inline-flex', alignItems: 'center', gap: 4,
                   }}>
@@ -113,7 +113,7 @@ export default function History() {
                 )}
                 {weight && (
                   <span className="history-badge" style={{
-                    background: 'rgba(255,255,255,0.06)',
+                    background: 'rgba(0,0,0,0.05)',
                     color: 'var(--text-muted)',
                   }}>
                     {weight.value}{settings.weightUnit}

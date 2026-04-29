@@ -1,0 +1,307 @@
+.weekly-header {
+  margin: 20px 0 16px;
+}
+
+.weekly-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.weekly-range {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+/* Stats grid */
+.weekly-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 0;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.weekly-stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 12px;
+  border-right: 1px solid rgba(0, 0, 0, 0.07);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.weekly-stat-cell:nth-child(even) {
+  border-right: none;
+}
+
+.weekly-stat-cell:nth-child(3),
+.weekly-stat-cell:nth-child(4) {
+  border-bottom: none;
+}
+
+.weekly-stat-val {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.weekly-stat-val--highlight {
+  color: var(--purple);
+}
+
+.weekly-stat-unit {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-left: 2px;
+}
+
+.weekly-stat-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+}
+
+/* Habits */
+.weekly-habits-card {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.weekly-habits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.weekly-habits-pct {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.weekly-habits-pct--great {
+  color: var(--purple);
+}
+
+.weekly-bar-track {
+  height: 6px;
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.weekly-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), var(--orange));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Habit breakdown */
+.habit-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.habit-breakdown-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.habit-breakdown-name {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  width: 90px;
+  flex-shrink: 0;
+}
+
+.habit-breakdown-bar-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.habit-breakdown-bar-fill {
+  height: 100%;
+  background: var(--purple);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.habit-breakdown-val {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Body stats */
+.weekly-body-card {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.weekly-body-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.weekly-body-row + .weekly-body-row {
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.weekly-body-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.weekly-body-val {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Accountability */
+.weekly-accountability-card {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.weekly-accountability {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.weekly-accountability--great {
+  color: var(--purple);
+  font-weight: 500;
+}
+
+.weekly-accountability--ok {
+  color: var(--text-secondary);
+}
+
+.weekly-accountability--gentle {
+  color: var(--text-secondary);
+}
+
+/* Protected */
+.weekly-protected-card {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.weekly-protected-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--purple);
+  margin-bottom: 6px;
+}
+
+.weekly-protected-body {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Sunday ritual */
+.ritual-sunday-highlight {
+  margin-bottom: 12px;
+}
+
+.ritual-sunday-badge {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.ritual-card {
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.ritual-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+}
+
+.ritual-prev {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.ritual-prev-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.ritual-prev-intention {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.ritual-question {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.ritual-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ritual-lock-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 12px 16px;
+}
+
+.ritual-locked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(88, 86, 214, 0.07);
+  border-radius: 10px;
+  border: 0.5px solid rgba(88, 86, 214, 0.18);
+  color: var(--purple);
+  font-size: 0.84rem;
+  font-style: italic;
+}

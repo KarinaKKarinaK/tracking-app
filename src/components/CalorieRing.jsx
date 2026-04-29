@@ -8,7 +8,7 @@ export default function CalorieRing({ current, goal }) {
   const offset = CIRCUMFERENCE * (1 - progress)
   const isOver = current > goal
   const strokeColor = isOver ? 'var(--red)' : 'var(--orange)'
-  const glowColor = isOver ? 'rgba(239,68,68,0.5)' : 'rgba(251,146,60,0.5)'
+  const glowColor = isOver ? 'rgba(255,59,48,0.35)' : 'rgba(255,149,0,0.35)'
   const remaining = goal - current
 
   return (
@@ -23,7 +23,7 @@ export default function CalorieRing({ current, goal }) {
         <circle
           cx={SIZE / 2} cy={SIZE / 2} r={RADIUS}
           fill="none"
-          stroke="rgba(255,255,255,0.07)"
+          stroke="rgba(0,0,0,0.08)"
           strokeWidth={STROKE}
         />
         {/* Progress */}

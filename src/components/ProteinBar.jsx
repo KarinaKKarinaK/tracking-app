@@ -18,7 +18,7 @@ export default function ProteinBar({ current, goal }) {
       <div style={{
         height: 10,
         borderRadius: 100,
-        background: 'rgba(255,255,255,0.07)',
+        background: 'rgba(0,0,0,0.08)',
         overflow: 'hidden',
       }}>
         <div style={{

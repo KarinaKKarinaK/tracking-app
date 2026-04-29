@@ -5,22 +5,39 @@
 }
 
 :root {
-  --cream: #F5EFE6;
-  --off-white: #FAF7F2;
-  --purple: #A78BFA;
-  --purple-dark: #7C3AED;
-  --purple-glow: rgba(167, 139, 250, 0.4);
-  --orange: #FB923C;
-  --orange-dark: #EA580C;
-  --orange-glow: rgba(251, 146, 60, 0.4);
-  --red: #EF4444;
-  --red-glow: rgba(239, 68, 68, 0.4);
-  --text-primary: #FDF8F0;
-  --text-secondary: rgba(253, 248, 240, 0.6);
-  --text-muted: rgba(253, 248, 240, 0.35);
-  --glass-bg: rgba(255, 248, 240, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --glass-highlight: rgba(255, 255, 255, 0.18);
+  /* iOS 26 System Colors */
+  --ios-blue:   #007AFF;
+  --ios-green:  #34C759;
+  --ios-orange: #FF9500;
+  --ios-red:    #FF3B30;
+  --ios-purple: #AF52DE;
+  --ios-teal:   #5AC8FA;
+  --ios-indigo: #5856D6;
+  --ios-yellow: #FFCC00;
+
+  /* Keep legacy aliases for component compatibility */
+  --purple:      var(--ios-indigo);
+  --purple-dark: #4240B8;
+  --purple-glow: rgba(88, 86, 214, 0.30);
+  --blue:        var(--ios-blue);
+  --blue-dark:   #0055CC;
+  --blue-glow:   rgba(0, 122, 255, 0.28);
+  --orange:      var(--ios-orange);
+  --orange-dark: #E07800;
+  --orange-glow: rgba(255, 149, 0, 0.30);
+  --red:         var(--ios-red);
+  --red-glow:    rgba(255, 59, 48, 0.30);
+
+  /* Text — iOS light mode */
+  --text-primary:   #1C1C1E;
+  --text-secondary: rgba(60, 60, 67, 0.60);
+  --text-muted:     rgba(60, 60, 67, 0.30);
+
+  /* Light glass */
+  --glass-bg:        rgba(255, 255, 255, 0.62);
+  --glass-border:    rgba(255, 255, 255, 0.88);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+
   --nav-height: 80px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -33,7 +50,7 @@ html, body {
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif;
   color: var(--text-primary);
-  background: #1a0a2e;
+  background: #EEF0F8;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -44,27 +61,30 @@ body {
   flex-direction: column;
 }
 
-/* Background — pure CSS, no image */
+/* ─── Clean single-glow background ──────────────────────────── */
 .app-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(ellipse 90% 55% at 15% 5%,  rgba(109, 40, 217, 0.45) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 50% at 85% 95%, rgba(194, 65, 12,  0.3)  0%, transparent 55%),
-    radial-gradient(ellipse 60% 45% at 90% 15%, rgba(167, 139, 250, 0.18) 0%, transparent 50%),
-    radial-gradient(ellipse 55% 40% at 10% 90%, rgba(251, 146, 60, 0.15)  0%, transparent 50%),
-    linear-gradient(160deg, #0f0520 0%, #1c0840 40%, #180630 70%, #100318 100%);
+    /* single blue glow from the top */
+    radial-gradient(ellipse 130% 55% at 50% -8%,
+      rgba(0, 122, 255, 0.22)   0%,
+      rgba(0, 122, 255, 0.10)  30%,
+      rgba(88,  86, 214, 0.04) 55%,
+      transparent              75%),
+    /* clean off-white base */
+    #F4F4F8;
 }
 
-/* Grain texture overlay */
+/* Fine noise grain — adds tactile depth without colour noise */
 .app-bg::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  background-size: 300px 300px;
-  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 250px 250px;
+  opacity: 0.028;
   pointer-events: none;
 }
 
@@ -104,7 +124,7 @@ body {
 .label {
   font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-secondary);
 }

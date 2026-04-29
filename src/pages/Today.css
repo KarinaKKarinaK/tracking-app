@@ -1,5 +1,5 @@
 .today-header {
-  padding: 54px 0 20px;
+  padding: 54px 0 16px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -8,7 +8,7 @@
 .today-greeting {
   font-size: 0.78rem;
   color: var(--text-secondary);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   margin-bottom: 3px;
 }
 
@@ -31,37 +31,243 @@
 
 .today-settings-btn:hover { color: var(--text-secondary); }
 
+/* Identity banner */
+.identity-banner {
+  text-align: center;
+  padding: 0 8px 14px;
+}
+
+.identity-text {
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--ios-indigo);
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+/* Morning routine */
+.routine-card {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.routine-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.routine-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.routine-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ios-indigo);
+}
+
+.routine-habits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.routine-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.60);
+  border: 0.5px solid rgba(0, 0, 0, 0.10);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-family: inherit;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.routine-chip--done {
+  background: rgba(88, 86, 214, 0.10);
+  border-color: rgba(88, 86, 214, 0.25);
+  color: var(--ios-indigo);
+}
+
+/* Calorie ring card */
 .today-ring-card {
   padding: 28px 20px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 20px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
+/* Water widget */
+.water-card {
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.water-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.water-amount {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ios-blue);
+}
+
+.water-divider {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.water-target {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.water-glasses {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.water-bar-track {
+  height: 8px;
+  background: rgba(0, 0, 0, 0.07);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.water-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ios-blue), var(--ios-teal));
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.water-bar-fill--done {
+  background: linear-gradient(90deg, var(--ios-green), var(--ios-teal));
+}
+
+.water-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.water-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(0, 122, 255, 0.10);
+  border: 0.5px solid rgba(0, 122, 255, 0.22);
+  color: var(--ios-blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.water-btn:hover {
+  background: rgba(0, 122, 255, 0.16);
+}
+
+.water-btn--lg {
+  background: rgba(0, 122, 255, 0.14);
+}
+
+.water-btn--ghost {
+  background: transparent;
+  border-color: rgba(0, 0, 0, 0.10);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+}
+
+.water-done-msg {
+  font-size: 0.76rem;
+  color: var(--ios-green);
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+/* Stat cards — 3 column */
 .today-stats-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.today-stats-row--3 {
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
 }
 
 .stat-card {
-  padding: 16px;
+  padding: 13px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-icon {
+  display: flex;
+  margin-bottom: 3px;
+}
+
+.stat-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+/* Steps edit */
+.steps-edit {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
-.stat-icon {
-  display: flex;
-  margin-bottom: 4px;
+.steps-input {
+  padding: 5px 8px;
+  font-size: 0.82rem;
+  width: 100%;
 }
 
-.stat-value {
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.1;
+/* Recovery mode */
+.recovery-card {
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 0.5px solid rgba(255, 149, 0, 0.25);
+}
+
+.recovery-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ios-orange);
+  margin-bottom: 6px;
+}
+
+.recovery-body {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
